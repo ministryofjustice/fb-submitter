@@ -9,7 +9,7 @@ gem 'daemons'
 gem 'delayed_job_active_record', '~> 4.1.10'
 gem 'faraday', '~> 2.14.3'
 gem 'fb-jwt-auth', '~> 0.10.0'
-gem 'json-schema', '~> 5.0.0'
+gem 'json-schema', '~> 5.1.0'
 gem 'jwe', '~> 1.1.1'
 gem 'jwt'
 gem 'mime-types'
@@ -43,5 +43,5 @@ group :test do
   gem 'database_cleaner-active_record', '~> 2.2.0'
   gem 'simplecov'
   gem 'simplecov-console', require: false
-  gem 'webmock', '~> 3.24.0'
+  gem 'webmock', '~> 3.25.0'
 end
