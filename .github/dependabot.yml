@@ -1,22 +1,98 @@
+# Follows the MoJ Developer Portal Dependabot guidelines.
+# Production major upgrades remain individual PRs.
+# Security updates ignore cooldown:
+# https://github.com/dependabot/dependabot-core/discussions/15582
+#
+# Not covered by Dependabot (CircleCI): orbs and images in .circleci/config.yml.
+# See the team note on how those are kept up to date.
+
 version: 2
+
 updates:
-- package-ecosystem: bundler
-  directory: "/"
-  schedule:
-    interval: daily
-  # Disable version updates, but leave security updates
-  open-pull-requests-limit: 0
+  - package-ecosystem: bundler
+    directory: "/"
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 3
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 7
+      exclude:
+        - "fb-jwt-auth"
+    labels:
+      - "dependencies"
+      - "ruby"
+    groups:
+      bundler-production-updates:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+      bundler-development-updates:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+          - "major"
+      bundler-production-security-updates:
+        applies-to: security-updates
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+      bundler-development-security-updates:
+        applies-to: security-updates
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
 
-- package-ecosystem: docker
-  directory: "/docker/api"
-  schedule:
-    interval: daily
-  # Disable version updates, but leave security updates
-  open-pull-requests-limit: 0
+  - package-ecosystem: docker
+    directory: "/docker/api"
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 3
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 7
+    labels:
+      - "dependencies"
+      - "docker"
+    groups:
+      docker-production-updates:
+        update-types:
+          - "minor"
+          - "patch"
+      docker-production-security-updates:
+        applies-to: security-updates
+        update-types:
+          - "minor"
+          - "patch"
 
-- package-ecosystem: docker
-  directory: "/docker/workers"
-  schedule:
-    interval: daily
-  # Disable version updates, but leave security updates
-  open-pull-requests-limit: 0
+  - package-ecosystem: docker
+    directory: "/docker/workers"
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 3
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 7
+    labels:
+      - "dependencies"
+      - "docker"
+    groups:
+      docker-production-updates:
+        update-types:
+          - "minor"
+          - "patch"
+      docker-production-security-updates:
+        applies-to: security-updates
+        update-types:
+          - "minor"
+          - "patch"
