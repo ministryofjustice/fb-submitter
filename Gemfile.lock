@@ -186,8 +186,9 @@ GEM
       reline (>= 0.4.2)
     jmespath (1.6.2)
     json (2.21.2)
-    json-schema (5.0.1)
+    json-schema (6.2.1)
       addressable (~> 2.8)
+      bigdecimal (>= 3.1, < 5)
     jwe (1.1.1)
       base64
     jwt (3.2.0)
@@ -437,7 +438,7 @@ DEPENDENCIES
   fb-jwt-auth (~> 0.10.0)
   guard-rspec (~> 4.7.3)
   guard-shell (~> 0.7.2)
-  json-schema (~> 5.0.0)
+  json-schema (~> 6.2.1)
   jwe (~> 1.1.1)
   jwt
   listen
