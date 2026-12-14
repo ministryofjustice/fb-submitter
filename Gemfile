@@ -2,15 +2,15 @@ source 'https://rubygems.org'
 
 ruby file: '.ruby-version'
 
-gem 'aws-sdk-sesv2', '~> 1.43'
+gem 'aws-sdk-sesv2', '~> 1.125'
 gem 'bootsnap', '>= 1.1.0', require: false
 gem 'csv'
 gem 'daemons'
 gem 'delayed_job_active_record', '~> 4.1.10'
-gem 'faraday', '~> 2.14.3'
+gem 'faraday', '~> 2.15.1'
 gem 'fb-jwt-auth', '~> 0.10.0'
 gem 'json-schema', '~> 5.0.0'
-gem 'jwe', '~> 1.1.1'
+gem 'jwe', '~> 1.1.2'
 gem 'jwt'
 gem 'mime-types'
 gem 'ostruct'
