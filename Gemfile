@@ -29,9 +29,9 @@ group :development, :test do
   gem 'dotenv-rails', '~> 3.2.0'
   gem 'factory_bot_rails', '~> 6.5.0'
   gem 'listen'
-  gem 'rspec-rails', '~> 8.0.0'
+  gem 'rspec-rails', '~> 8.1.0'
   gem 'rubocop'
-  gem 'rubocop-govuk', '~> 5.2.0'
+  gem 'rubocop-govuk', '~> 6.0.0'
 end
 
 group :development do
@@ -43,5 +43,5 @@ group :test do
   gem 'database_cleaner-active_record', '~> 2.2.0'
   gem 'simplecov'
   gem 'simplecov-console', require: false
-  gem 'webmock', '~> 3.24.0'
+  gem 'webmock', '~> 4.0.0'
 end
